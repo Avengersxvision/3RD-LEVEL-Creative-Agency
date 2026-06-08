@@ -1,0 +1,393 @@
+/* 3RD LEVEL - BASE STYLES & HERO OVERLAY LAYOUT */
+
+/* Color Tokens */
+:root {
+    --bg-base: #000005;
+    
+    /* Person Themes */
+    --color-bhumi: #FF6B35;       /* Amber-Orange */
+    --color-bhumi-rgb: 255, 107, 53;
+    
+    --color-pranav: #9B59F5;      /* Electric Purple */
+    --color-pranav-rgb: 155, 89, 245;
+    
+    --color-parth: #00D4FF;       /* Neon Cyan */
+    --color-parth-rgb: 0, 212, 255;
+    
+    --color-white: #FFFFFF;
+    --color-white-rgb: 255, 255, 255;
+    
+    --color-gold: #FFDF00;
+}
+
+/* Reset and Global Setup */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-base);
+    color: var(--color-white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography mappings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+}
+
+/* Hide default cursor globally */
+body {
+    cursor: none !important;
+}
+
+a, button, select, input, textarea {
+    cursor: none !important;
+}
+
+/* Hide scrollbars but keep functionality */
+::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Layout containers */
+#webgl-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#atmosphere-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #060618 0%, #000005 100%);
+}
+
+#css-overlays {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Custom Cursor */
+#custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.cursor-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-white);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+    transition: width 0.2s, height 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.cursor-ring {
+    position: absolute;
+    width: 0px;
+    height: 0px;
+    border: 1px solid var(--color-white);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: width 0.3s, height 0.3s, border-color 0.3s, opacity 0.3s;
+}
+
+/* Interactive custom cursor states */
+#custom-cursor.hovering .cursor-dot {
+    width: 32px;
+    height: 32px;
+}
+
+#custom-cursor.hovering .cursor-ring {
+    width: 40px;
+    height: 40px;
+    opacity: 1;
+    animation: ring-pulse 1.5s infinite ease-in-out;
+}
+
+#custom-cursor.active .cursor-dot {
+    transform: translate(-50%, -50%) scale(2);
+}
+
+/* SVG Dashed Connecting Arc */
+#svg-dashed-arc-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- HERO OVERLAY POSITIONS & STYLES --- */
+#hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 120px 60px 80px 60px;
+}
+
+.hero-overlay > * {
+    pointer-events: auto; /* Re-enable clicks for items inside overlay */
+}
+
+/* Center group positioned below central pedestal */
+.hero-center-group {
+    position: absolute;
+    bottom: 24%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.hero-numeral-container {
+    display: none; /* Hide standard numeral to avoid doubling 3D canvas */
+}
+
+.hero-title {
+    font-size: 54px;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    color: var(--color-white);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    margin-bottom: 6px;
+}
+
+.hero-subtitle {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Bottom Left stacked caps block */
+.hero-bottom-left {
+    position: absolute;
+    bottom: 80px;
+    left: 60px;
+    max-width: 350px;
+}
+
+.stacked-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+/* Bottom Right Scroll indicator */
+.hero-bottom-right {
+    position: absolute;
+    bottom: 80px;
+    right: 60px;
+}
+
+.scroll-down-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.scroll-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.5);
+    writing-mode: vertical-lr;
+    text-transform: uppercase;
+}
+
+.scroll-indicator {
+    width: 2px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.scroll-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: var(--color-white);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+    animation: scroll-dot-slide 2.2s infinite ease-in-out;
+}
+
+@keyframes scroll-dot-slide {
+    0% { top: -12px; }
+    50% { top: 40px; }
+    100% { top: 40px; }
+}
+
+/* Top Left Drag mouse prompt */
+.hero-top-left {
+    position: absolute;
+    top: 130px;
+    left: 60px;
+}
+
+.drag-explore-prompt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+}
+
+/* Right Edge vertical sidebar */
+.hero-right-sidebar {
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    z-index: 100;
+}
+
+.social-icon-btn {
+    color: rgba(255, 255, 255, 0.45);
+    transition: color 0.3s, transform 0.3s, filter 0.3s;
+    display: flex;
+}
+
+.social-icon-btn:hover {
+    color: var(--color-white);
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+}
+
+/* --- FIXED PLAYER CONTROLS (BOTTOM LEFT) --- */
+#music-toggle-container {
+    position: fixed;
+    bottom: 40px;
+    left: 60px;
+    z-index: 100;
+}
+
+.music-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    color: var(--color-white);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    outline: none;
+}
+
+.music-label {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.music-state {
+    color: var(--color-white);
+}
+
+#equalizer-svg {
+    overflow: visible;
+}
+
+/* Start Project Fixed Button (Bottom Right) */
+#start-project-fixed {
+    position: fixed;
+    bottom: 40px;
+    right: 60px;
+    z-index: 100;
+}
+
+.start-project-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--color-white);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    background: transparent;
+    border: none;
+}
+
+.pulsing-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-white);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    animation: pulse-dot 2s infinite;
+}

@@ -1,0 +1,55 @@
+/* 3RD LEVEL - ISLAND DESIGN SYSTEM & OVERLAYS */
+
+.island-anchor {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto; /* Allow hovering on projected coordinates */
+    z-index: 10;
+    transition: transform 0.1s ease;
+}
+
+/* Island Text Labels */
+.island-label {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    opacity: 0.8;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    background: rgba(0, 0, 5, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 8px;
+    padding: 10px 16px;
+    border-bottom: 2px solid transparent;
+}
+
+.island-label[data-color="parth"] { border-color: rgba(0, 212, 255, 0.4); }
+.island-label[data-color="pranav"] { border-color: rgba(155, 89, 245, 0.4); }
+.island-label[data-color="bhumi"] { border-color: rgba(255, 107, 53, 0.4); }
+
+.island-anchor:hover .island-label {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-10px);
+}
+
+.label-name {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.label-role {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    white-space: nowrap;
+}

@@ -1,0 +1,105 @@
+/* 3RD LEVEL - LOADING INTRO SCREEN */
+
+#intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000000;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+    clip-path: inset(0 0 0 0); /* Full screen start */
+}
+
+/* Transition Out Wipe */
+#intro-screen.exited {
+    clip-path: inset(0 0 100% 0); /* Dissolves upward */
+    pointer-events: none;
+}
+
+/* Phase 1: Countdown */
+#countdown-container {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.countdown-text {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 250px;
+    color: var(--color-white);
+    opacity: 0;
+    transform: scale(0.6);
+    filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.8));
+    transition: opacity 0.3s, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.countdown-text.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Phase 2: Logo Reveal */
+#logo-reveal-container {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+#logo-reveal-container.active {
+    opacity: 1;
+}
+
+#intro-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 80px;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    color: var(--color-white);
+    margin-bottom: 15px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+}
+
+#intro-tagline {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+}
+
+/* Particle Burst Container */
+#particle-burst-emitter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2px;
+    height: 2px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.intro-burst-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--color-white);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 1);
+    transform: translate(-50%, -50%);
+}

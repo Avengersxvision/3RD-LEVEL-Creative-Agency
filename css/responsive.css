@@ -1,0 +1,207 @@
+/* 3RD LEVEL - RESPONSIVE BREAKPOINTS & PERFORMANCE OVERRIDES */
+
+/* Desktop & Ultra-Wide spacing checks */
+@media (max-width: 1280px) {
+    #nav-header {
+        padding: 24px 40px;
+    }
+    #nav-header.scrolled {
+        padding: 16px 40px;
+    }
+    .columns-grid {
+        gap: 40px;
+        padding: 100px 20px 40px 20px;
+    }
+}
+
+/* Laptops / Tablets Landscape */
+@media (max-width: 1024px) {
+    .columns-grid {
+        grid-template-columns: 1fr; /* Stack panels */
+        gap: 50px;
+        padding-top: 120px;
+        padding-bottom: 80px;
+        align-items: start;
+        min-height: auto;
+    }
+    
+    .scroll-section {
+        min-height: auto;
+        height: auto;
+        position: relative !important;
+    }
+    
+    .scroll-section.detail-section {
+        padding-bottom: 80px;
+    }
+    
+    /* Disable layout locks for scroll trigger on tablet stacks if needed */
+    .skills-column {
+        max-width: 600px;
+        margin: 0 auto;
+        width: 100%;
+    }
+    
+    .projects-column {
+        max-width: 600px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    #intro-logo {
+        font-size: 60px;
+    }
+
+    .countdown-text {
+        font-size: 180px;
+    }
+    
+    .nav-center {
+        display: none; /* Hide nav links on smaller devices, simplify header */
+    }
+    
+    /* Show smaller spacing and buttons */
+    #start-project-fixed {
+        bottom: 24px;
+        right: 24px;
+    }
+}
+
+/* Tablets Portrait / Large Mobile Phones */
+@media (max-width: 768px) {
+    #nav-header {
+        padding: 15px 24px;
+    }
+    #nav-header.scrolled {
+        padding: 12px 24px;
+    }
+    
+    .nav-title {
+        font-size: 16px;
+    }
+    
+    .nav-cta {
+        padding: 8px 18px;
+        font-size: 10px;
+    }
+    
+    .hero-title {
+        font-size: 48px;
+    }
+    
+    .hero-subtitle {
+        font-size: 12px;
+        letter-spacing: 0.25em;
+    }
+    
+    .hero-numeral-glass {
+        font-size: 120px;
+    }
+    
+    .countdown-text {
+        font-size: 140px;
+    }
+    
+    .glass-card {
+        padding: 24px;
+    }
+    
+    .card-header-label {
+        font-size: 22px;
+    }
+    
+    .card-header-sub {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+    
+    .project-card {
+        padding: 18px 20px;
+    }
+    
+    .project-title {
+        font-size: 16px;
+    }
+    
+    .project-desc {
+        font-size: 13px;
+    }
+    
+    .contact-card {
+        padding: 28px;
+    }
+    
+    .contact-main-heading {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+    
+    /* Adjust fixed elements overlapping */
+    #music-toggle-container {
+        bottom: 24px;
+        left: 24px;
+    }
+    
+    .music-label {
+        display: none; /* Hide word music on small screen to save space */
+    }
+    
+    #main-footer {
+        padding: 20px 24px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .footer-center {
+        order: 3;
+    }
+    
+    .footer-right {
+        justify-content: center;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 36px;
+    }
+    
+    .hero-numeral-glass {
+        font-size: 90px;
+    }
+    
+    .stacked-text {
+        font-size: 11px;
+    }
+    
+    .project-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .project-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .countdown-text {
+        font-size: 100px;
+    }
+
+    #intro-logo {
+        font-size: 40px;
+    }
+}
+
+/* Performance rules - reduce particle visibility and hide heavy SVGs/filters */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+        scroll-behavior: auto !important;
+    }
+}
